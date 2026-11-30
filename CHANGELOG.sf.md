@@ -3,6 +3,24 @@
 This changelog tracks changes that the StreamingFast fork applies on top of upstream
 `worldcoin/world-chain` to produce the Firehose-instrumented node.
 
+## v2.8.3-fh3.1-1
+
+### Fixed
+
+* Fix the Firehose last irreversible block (LIB) of blocks replayed by staged sync. They now advertise the
+  node's finalized head as LIB, or the block itself when it is at or below the finalized block. Previously
+  every replayed block advertised itself as final, so a reader that fell behind could report unsafe,
+  reorgable OP Stack blocks as final. Picked up from [streamingfast/reth#113](https://github.com/streamingfast/reth/pull/113)
+  (port of [streamingfast/reth#110](https://github.com/streamingfast/reth/pull/110)) and
+  [streamingfast/optimism#36](https://github.com/streamingfast/optimism/pull/36).
+
+### Changed
+
+* Bump the `streamingfast/reth` and `streamingfast/optimism` forks to `world-chain-v2.8.1-fh3.1-2`, and
+  `firehose-tracer` from 5.5.0 to 5.5.1 as the new reth requires. The Firehose block model does not change.
+* Release through `sfreleaser` as an `application`: add the `sf-draft-release.yml` and `sf-publish-release.yml`
+  workflows, and `sf-release.yml` now uploads the binaries to the drafted release instead of creating it.
+
 ## v2.8.3-fh3.1
 
 ### Changed
